@@ -436,10 +436,13 @@ h3, .service-card h3, .project-list h3 {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+  max-width: 780px;
+  width: 100%;
 }
 .site-stage {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 450px;
   width: 100%;
   border-radius: 16px;
   border: 1px solid var(--line);
@@ -558,7 +561,7 @@ h3, .service-card h3, .project-list h3 {
 .contact {
   display: grid;
   grid-template-columns: .82fr 1.18fr;
-  gap: 76px;
+  gap: 56px;
   align-items: center;
   border-top: 1px solid var(--line-soft);
   background: radial-gradient(circle at 75% 25%, rgba(241,200,76,.09), transparent 30%);
@@ -573,27 +576,35 @@ h3, .service-card h3, .project-list h3 {
   overflow: hidden;
   background: rgba(255,255,255,.02);
 }
-.card-label { margin: 0; padding: 42px 42px 0; color: #697081; letter-spacing: .36em; text-transform: uppercase; font-size: 12px; }
-.contact-card h3 { margin: 18px 42px 40px; font-size: 24px; letter-spacing: -.04em; }
+.card-label { margin: 0; padding: 24px 28px 0; color: #697081; letter-spacing: .32em; text-transform: uppercase; font-size: 11px; }
+.contact-card h3 { margin: 8px 28px 20px; font-size: 22px; letter-spacing: -.04em; }
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.contact-grid div { padding: 36px 42px; border-right: 1px solid var(--line); }
+.contact-grid div { padding: 20px 28px; border-right: 1px solid var(--line); }
 .contact-grid div:last-child { border-right: 0; }
-.contact-card span { display: block; color: var(--gold); letter-spacing: .34em; text-transform: uppercase; font-size: 13px; margin-bottom: 14px; font-weight: 500; }
-.contact-card p { margin: 0 0 26px; color: var(--text); font-size: 17px; }
+.contact-card span { display: block; color: var(--gold); letter-spacing: .24em; text-transform: uppercase; font-size: 11px; margin-bottom: 6px; font-weight: 600; }
+.contact-card p { margin: 0 0 14px; color: var(--text); font-size: 15px; line-height: 1.45; }
+.contact-card p:last-child { margin-bottom: 0; }
 .contact-card a { color: var(--text); border-bottom: 1px solid rgba(241,200,76,.4); }
-.gst { display: flex; justify-content: space-between; gap: 24px; padding: 24px 42px; }
-.gst strong { letter-spacing: .24em; font-size: 13px; }
-.contact-card-directors { padding: 24px 42px; border-top: 1px solid var(--line); }
-.contact-card-directors span { display: block; color: var(--gold); letter-spacing: .34em; text-transform: uppercase; font-size: 13px; margin-bottom: 14px; font-weight: 500; }
-.director-item { display: block; margin-bottom: 24px; }
-.director-item:last-child { margin-bottom: 0; }
-.director-name { margin: 0 0 2px 0; color: var(--text); font-size: 19px; font-weight: 500; }
-.director-phone { margin: 0; color: var(--text); font-size: 16px; font-weight: 300; opacity: 0.8; }
+.gst { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 28px; border-bottom: 1px solid var(--line-soft); }
+.gst:last-of-type { border-bottom: 0; }
+.gst span { margin: 0; }
+.gst strong { letter-spacing: .16em; font-size: 12.5px; }
+.contact-card-directors {
+  padding: 18px 28px 22px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.contact-card-directors > span { grid-column: 1 / -1; margin-bottom: 2px; }
+.director-item { margin: 0; }
+.director-name { margin: 0 0 2px 0; color: var(--text); font-size: 15.5px; font-weight: 600; }
+.director-phone { margin: 0; color: var(--text); font-size: 13.5px; font-weight: 400; opacity: 0.78; }
 
 .site-footer {
   display: grid;
@@ -630,9 +641,9 @@ h3, .service-card h3, .project-list h3 {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  max-width: min(1100px, 88vw);
+  max-width: min(920px, 84vw);
 }
-.lightbox img { max-height: 80vh; max-width: 100%; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; }
+.lightbox img { max-height: 72vh; max-width: 100%; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; }
 .lightbox-meta {
   width: 100%;
   display: flex;
@@ -707,9 +718,12 @@ h3, .service-card h3, .project-list h3 {
   .project-list article { grid-template-columns: 1fr; gap: 8px; }
   .project-list p { grid-column: auto; }
   .site-footer { grid-template-columns: 1fr; gap: 34px; }
-  .contact-card h3, .card-label, .contact-grid div, .gst { padding-left: 24px; padding-right: 24px; margin-left: 0; margin-right: 0; }
+  .contact-card h3, .card-label, .contact-grid div, .gst, .contact-card-directors { padding-left: 22px; padding-right: 22px; margin-left: 0; margin-right: 0; }
+  .contact-grid div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .contact-grid div:last-child { border-bottom: 0; }
+  .contact-card-directors { grid-template-columns: 1fr; }
   .gst { display: block; }
-  .gst strong { display: block; margin-top: 8px; word-break: break-word; }
+  .gst strong { display: block; margin-top: 6px; word-break: break-word; }
 }
 
 /* cosmo-careers-refresh */
