@@ -26,27 +26,186 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+const siteAlbums = [
+  {
+    title: 'GE, Vallam Scrap yard puff panel shed work',
+    photos: [
+      { src: 'assets/work/ge-vallam-scrap-yard-puff-panel-shed/01.jpg', caption: 'GE, Vallam Scrap yard puff panel shed work' },
+      { src: 'assets/work/ge-vallam-scrap-yard-puff-panel-shed/02.jpg', caption: 'GE, Vallam Scrap yard puff panel shed work' },
+      { src: 'assets/work/ge-vallam-scrap-yard-puff-panel-shed/03.jpg', caption: 'GE, Vallam Scrap yard puff panel shed work' },
+      { src: 'assets/work/ge-vallam-scrap-yard-puff-panel-shed/04.jpg', caption: 'GE, Vallam Scrap yard puff panel shed work' },
+      { src: 'assets/work/ge-vallam-scrap-yard-puff-panel-shed/05.jpg', caption: 'GE, Vallam Scrap yard puff panel shed work' },
+      { src: 'assets/work/ge-vallam-scrap-yard-puff-panel-shed/06.jpg', caption: 'GE, Vallam Scrap yard puff panel shed work' }
+    ]
+  },
+  {
+    title: 'Handrail and MS Staircase work at Kochar industrial park, Mannur, Near Thiruvallur',
+    photos: [
+      { src: 'assets/work/kochar-industrial-park-mannur-handrail-ms-staircase/01.jpeg', caption: 'Handrail and MS Staircase work at Kochar industrial park, Mannur, Near Thiruvallur' },
+      { src: 'assets/work/kochar-industrial-park-mannur-handrail-ms-staircase/02.jpeg', caption: 'Handrail and MS Staircase work at Kochar industrial park, Mannur, Near Thiruvallur' },
+      { src: 'assets/work/kochar-industrial-park-mannur-handrail-ms-staircase/03.jpeg', caption: 'Handrail and MS Staircase work at Kochar industrial park, Mannur, Near Thiruvallur' },
+      { src: 'assets/work/kochar-industrial-park-mannur-handrail-ms-staircase/04.jpeg', caption: 'Handrail and MS Staircase work at Kochar industrial park, Mannur, Near Thiruvallur' },
+      { src: 'assets/work/kochar-industrial-park-mannur-handrail-ms-staircase/05.jpeg', caption: 'Handrail and MS Staircase work at Kochar industrial park, Mannur, Near Thiruvallur' }
+    ]
+  },
+  {
+    title: 'GE, Vallam site plant inside platform extension work',
+    photos: [
+      { src: 'assets/work/ge-vallam-platform-extension/01.jpeg', caption: 'GE, Vallam site plant inside platform extension work' },
+      { src: 'assets/work/ge-vallam-platform-extension/02.jpeg', caption: 'GE, Vallam site plant inside platform extension work' },
+      { src: 'assets/work/ge-vallam-platform-extension/03.jpeg', caption: 'GE, Vallam site plant inside platform extension work' },
+      { src: 'assets/work/ge-vallam-platform-extension/04.jpeg', caption: 'GE, Vallam site plant inside platform extension work' },
+      { src: 'assets/work/ge-vallam-platform-extension/05.jpeg', caption: 'GE, Vallam site plant inside platform extension work' }
+    ]
+  },
+  {
+    title: 'More projects',
+    photos: [
+      { src: 'assets/work/work-07.jpg', caption: 'Cooling Towers' },
+      { src: 'assets/work/work-08.jpg', caption: 'Kitchen Hood with Fire Separation' },
+      { src: 'assets/work/work-10.jpg', caption: 'Generator' },
+      { src: 'assets/work/work-01.jpg', caption: 'Cold and Freezer Units' },
+      { src: 'assets/work/work-02.jpg', caption: 'Chiller Header Lines' },
+      { src: 'assets/work/work-03.jpg', caption: 'Banquet Hall A/C Supply Duct' },
+      { src: 'assets/work/work-04.jpg', caption: 'Chilled Water Primary Pumps' },
+      { src: 'assets/work/work-05.jpg', caption: 'Cold and Freezer Units' },
+      { src: 'assets/work/work-06.jpg', caption: 'A/C Chiller' },
+      { src: 'assets/work/work-11.jpg', caption: 'Hydropneumatic System' }
+    ]
+  }
+];
+
+const showcase = document.getElementById('siteShowcase');
 const lightbox = document.querySelector('.lightbox');
 const lightboxImg = document.querySelector('.lightbox img');
+const lightboxCaption = document.querySelector('.lightbox-caption');
 const closeLightbox = document.querySelector('.lightbox-close');
+const lightboxPrev = document.querySelector('.lightbox-prev');
+const lightboxNext = document.querySelector('.lightbox-next');
 
-document.querySelectorAll('.photo-card').forEach((card) => {
-  card.addEventListener('click', () => {
-    const img = card.querySelector('img');
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
+let activeSiteIndex = 0;
+let activePhotoIndex = 0;
+
+function renderShowcase(rebuildStrip = false) {
+  if (!showcase) return;
+  const site = siteAlbums[activeSiteIndex];
+  const photo = site.photos[activePhotoIndex];
+
+  const stageImg = showcase.querySelector('.site-stage-img');
+  const stageCaption = showcase.querySelector('.site-stage-caption');
+  const filmstrip = showcase.querySelector('.site-filmstrip');
+
+  if (stageImg) {
+    stageImg.classList.add('is-switching');
+    requestAnimationFrame(() => {
+      stageImg.src = photo.src;
+      stageImg.alt = photo.caption;
+      stageImg.classList.remove('is-switching');
+    });
+  }
+  if (stageCaption) stageCaption.textContent = photo.caption;
+
+  showcase.querySelectorAll('.site-tab').forEach((tab, idx) => {
+    const isActive = idx === activeSiteIndex;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
   });
-});
+
+  if (filmstrip) {
+    if (rebuildStrip) {
+      filmstrip.innerHTML = '';
+      site.photos.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filmstrip-thumb' + (idx === activePhotoIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', `${item.caption} ${idx + 1}`);
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.caption;
+        img.loading = 'lazy';
+        btn.appendChild(img);
+        btn.addEventListener('click', () => {
+          activePhotoIndex = idx;
+          renderShowcase(false);
+        });
+        filmstrip.appendChild(btn);
+      });
+    } else {
+      filmstrip.querySelectorAll('.filmstrip-thumb').forEach((thumb, idx) => {
+        const isCurrent = idx === activePhotoIndex;
+        thumb.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
+      });
+    }
+  }
+
+  if (lightbox?.classList.contains('is-open')) {
+    syncLightbox();
+  }
+}
+
+function syncLightbox() {
+  if (!lightbox || !lightboxImg) return;
+  const site = siteAlbums[activeSiteIndex];
+  const photo = site.photos[activePhotoIndex];
+  lightboxImg.src = photo.src;
+  lightboxImg.alt = photo.caption;
+  if (lightboxCaption) lightboxCaption.textContent = photo.caption;
+}
+
+function openLightbox() {
+  if (!lightbox) return;
+  syncLightbox();
+  lightbox.classList.add('is-open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+function stepPhoto(delta) {
+  const total = siteAlbums[activeSiteIndex].photos.length;
+  activePhotoIndex = (activePhotoIndex + delta + total) % total;
+  renderShowcase(false);
+}
+
+if (showcase) {
+  showcase.querySelectorAll('.site-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const nextSite = Number(tab.dataset.siteIndex);
+      if (nextSite === activeSiteIndex) return;
+      activeSiteIndex = nextSite;
+      activePhotoIndex = 0;
+      renderShowcase(true);
+    });
+  });
+
+  showcase.querySelector('.stage-prev')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepPhoto(-1);
+  });
+  showcase.querySelector('.stage-next')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepPhoto(1);
+  });
+  showcase.querySelector('.stage-expand')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openLightbox();
+  });
+  showcase.querySelector('.site-stage-img')?.addEventListener('click', openLightbox);
+
+  renderShowcase(true);
+}
 
 function hideLightbox() {
+  if (!lightbox) return;
   lightbox.classList.remove('is-open');
   lightbox.setAttribute('aria-hidden', 'true');
-  lightboxImg.src = '';
+  if (lightboxImg) lightboxImg.src = '';
 }
 
 if (closeLightbox) closeLightbox.addEventListener('click', hideLightbox);
+if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); stepPhoto(-1); });
+if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); stepPhoto(1); });
 if (lightbox) {
   lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) hideLightbox();
@@ -54,7 +213,10 @@ if (lightbox) {
 }
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && lightbox?.classList.contains('is-open')) hideLightbox();
+  if (!lightbox?.classList.contains('is-open')) return;
+  if (event.key === 'Escape') hideLightbox();
+  if (event.key === 'ArrowLeft') stepPhoto(-1);
+  if (event.key === 'ArrowRight') stepPhoto(1);
 });
 
 
