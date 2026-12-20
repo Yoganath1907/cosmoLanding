@@ -47,38 +47,6 @@ const siteAlbums = [
   }
 ];
 
-// Read-only details for closed internship applications.
-const jobs={
-  backend:{title:'Backend Developer Intern',department:'Engineering',
-    about:'Assist in developing and maintaining internal applications and backend services.',
-    skills:['Basic Java and Spring Boot','REST API development','SQL and database fundamentals','Git and basic debugging'],
-    duties:['Develop APIs for internal applications','Integrate databases and handle data operations','Test backend functionality and resolve issues']},
-  marketing:{title:'Marketing Intern',department:'Marketing',
-    about:'Assist with digital marketing, brand visibility, content creation, and market research.',
-    skills:['Social media fundamentals','Content writing and communication','Canva and basic design','MS Excel and market research'],
-    duties:['Support brand visibility and digital campaigns','Help prepare social content and marketing materials','Conduct market and competitor research']}
-};
-const jobDialog=document.getElementById('jobDialog'),jobDetails=document.getElementById('jobDetails');
-if(jobDialog && jobDetails) {
-  document.querySelectorAll('.career-card[data-job]').forEach(card=>card.addEventListener('click',()=>{
-    const job=jobs[card.dataset.job]; if(!job)return;
-    const ul=items=>'<ul>'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
-    jobDetails.innerHTML=
-      '<p class="job-modal-kicker">'+job.department+' / Internship · Applications Closed</p>'+
-      '<h2 id="jobDialogTitle">'+job.title+'</h2>'+
-      '<p class="job-modal-meta">Chennai · 2 Months · Unpaid Internship</p>'+
-      '<h3>About the Role</h3><p>'+job.about+'</p>'+
-      '<h3>Required Skills</h3>'+ul(job.skills)+
-      '<h3>Responsibilities</h3>'+ul(job.duties)+
-      '<div class="job-modal-footer"><p class="job-modal-deadline">Application Deadline: 20 October 2026</p>'+
-      '<button class="job-modal-apply" type="button" disabled>Applications Closed</button></div>';
-    jobDialog.showModal();
-  }));
-  document.querySelector('.job-modal-close')?.addEventListener('click',()=>jobDialog.close());
-  jobDialog.addEventListener('click',event=>{if(event.target===jobDialog)jobDialog.close();});
-}
-
-
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

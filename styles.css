@@ -20,7 +20,7 @@ i{font:normal 1.12em/1 Arial,sans-serif;transition:transform .32s var(--ease)}
 .skip{position:fixed;top:-200px;background:white;padding:14px;z-index:15}
 .skip:focus{top:10px}
 header{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:0 0 auto;z-index:10;padding:0 var(--g);height:clamp(70px,5.45vw,126px);font-weight:650;transition:transform .45s var(--ease),background .3s;letter-spacing:-.022em}
-header.solid,header.open,body:has(.careers-list) header{background:rgba(248,250,253,.96);box-shadow:0 1px #101a2410}
+header.solid,header.open{background:rgba(248,250,253,.96);box-shadow:0 1px #101a2410}
 header.away:not(:focus-within,:hover,.open){transform:translateY(-108%)}
 header img{width:15.35vw;min-width:150px}
 header nav{display:flex;gap:3.35vw;position:absolute;left:50%;transform:translateX(-50%)}
@@ -203,7 +203,7 @@ h1 span{display:block}
 .detail{aspect-ratio:1.18}
 .detail img,.portfolio img,.track img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .story{max-width:33em}
-.story p,.contact>div p,dialog p,.careers-list p{font:400 1.04em/1.55 Plex,Arial,sans-serif;letter-spacing:-.012em;margin:1.3em 0 1.7em}
+.story p,.contact>div p,dialog p{font:400 1.04em/1.55 Plex,Arial,sans-serif;letter-spacing:-.012em;margin:1.3em 0 1.7em}
 .projects{background:var(--paper)}
 .portfolio{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw 6vw;margin-top:5vw}
 .portfolio button,.track button{text-align:left;font-size:1.45em;font-weight:650;letter-spacing:-.035em}
@@ -215,7 +215,7 @@ h1 span{display:block}
 .portfolio small{display:block;font:400 .63em/1.7 Plex,sans-serif;color:#536272;letter-spacing:-.01em}
 .portfolio button:hover img,.track button:hover img{transform:scale(1.06)}
 .clients{grid-template-columns:1fr 2fr;padding-bottom:4vw}
-.clients article,.gallery-head,footer>div,.career-card-top,.career-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.clients article,.gallery-head,footer>div{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .clients article{padding:1.35em 0;border-bottom:1px solid var(--rule)}
 .clients article:first-child{border-top:1px solid var(--rule)}
 .clients article h3{font-size:1.12em;letter-spacing:-.025em;font-weight:650}
@@ -250,7 +250,7 @@ dialog{width:min(600px,94vw);max-height:90svh;border:0;color:var(--ink);border-r
 dialog[open]{animation:appear .32s var(--ease)}
 @keyframes appear{from{opacity:0;transform:translateY(15px)}}
 dialog::backdrop{background:#081420c9}
-.close,.job-modal-close{position:absolute;right:18px;top:18px;font-size:28px}
+.close{position:absolute;right:18px;top:18px;font-size:28px}
 dialog h2{font-size:clamp(29px,4vw,42px);margin:0 30px 30px 0}
 details{border-top:1px solid var(--rule);padding:16px 0}
 summary{cursor:pointer;font-weight:700}
@@ -266,13 +266,6 @@ form{margin-bottom:1em}
 figcaption{margin:1em auto;text-align:center;max-width:78%;font-size:16px}
 #photo>div{text-align:center}
 #photo .close{background:#101a24}
-.careers-list{padding-top:max(145px,12vw)}
-.career-grid{margin-top:4em;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
-.career-card{text-align:left;border-top:1px solid var(--rule);padding:1.5em 0}
-.career-card h3,.job-modal h3{margin:1em 0 .4em}
-.career-view{color:var(--blue)}
-.job-modal h3{font-size:22px}
-.job-modal-apply{opacity:.6;cursor:default}
 
 @media(min-width:801px) and (max-aspect-ratio: 4/3){
   .camera,.night{height:77vw}
@@ -325,7 +318,7 @@ figcaption{margin:1em auto;text-align:center;max-width:78%;font-size:16px}
   .summary,.all{font-size:17px}
   .summary .line{margin:16px 0 24px}
   .all{margin-top:28px}
-  .columns,.clients,.support,.contact,.career-grid{grid-template-columns:1fr;gap:40px}
+  .columns,.clients,.support,.contact{grid-template-columns:1fr;gap:40px}
   .pad{padding:16vw var(--g)}
   h2{font-size:9.2vw}
   .columns{margin-top:9vw}
